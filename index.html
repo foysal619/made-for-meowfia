@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Made For Soshy the Meowfia 🎁</title>
+    <meta name="language" content="en">
+    <meta name="description" content="A gift full of love waiting for you to discover! Tap to see the special birthday wish!">
+
+    <!-- Favicon and Icons -->
+    <link rel="icon" href="image/logo.png" type="image/png">
+    <link rel="apple-touch-icon" href="image/logo.png">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Made For Soshy 🎁">
+    <meta property="og:description" content="A gift full of love waiting for you to discover! Tap to see the special birthday wish!">
+    <meta property="og:image" content="../happybirthdaydeargift.vercel.app/image/logo.png">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Made For Soshy 🎁">
+    <meta name="twitter:description" content="A gift full of love waiting for you to discover! Tap to see the special birthday wish!">
+    <meta name="twitter:image" content="../happybirthdaydeargift.vercel.app/image/birthday-gift.html">
+
+    <link rel="icon" type="image/x-icon" href="../cdn.jsdelivr.net/gh/sun0225SUN/photos/img/20210715233345.png">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="../www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="../www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+
+    <style>
+        /* ─── MUTE BUTTON STYLES ─────────────────────────────── */
+        #muteBtn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 990020;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.6);
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+            transition: background 0.2s, transform 0.15s;
+            backdrop-filter: blur(6px);
+        }
+        #muteBtn:hover {
+            background: rgba(255,105,180,0.75);
+            transform: scale(1.1);
+        }
+
+        /* ─── ORIENTATION LOCK OVERLAY ───────────────────────── */
+        #orientation-lock {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0, 0, 0, 0.96);
+            display: none;                    /* JS shows this on portrait mobile */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            color: #fff;
+            text-align: center;
+            font-family: 'Arial', sans-serif;
+        }
+        #orientation-lock .rotate-icon {
+            width: 90px;
+            height: 90px;
+            animation: phone-bounce-smooth 2.2s cubic-bezier(0.4,0,0.2,1) infinite;
+            filter: drop-shadow(0 4px 16px #fff5);
+        }
+        #orientation-lock p {
+            margin-top: 22px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+        @keyframes phone-bounce-smooth {
+            0%   { transform: rotate(-45deg) scale(1);    opacity: 0.8; }
+            20%  { transform: rotate(-45deg) scale(1.05); opacity: 1;   }
+            40%  { transform: rotate( 45deg) scale(1.1);  opacity: 1;   }
+            60%  { transform: rotate( 45deg) scale(1.1);  opacity: 1;   }
+            80%  { transform: rotate(-45deg) scale(1.05); opacity: 1;   }
+            100% { transform: rotate(-45deg) scale(1);    opacity: 0.8; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ════════════════════════════════════════════════════════
+         ORIENTATION LOCK  –  shown on PORTRAIT mobile only
+         ════════════════════════════════════════════════════════ -->
+    <div id="orientation-lock">
+        <div class="phone-icon">
+            <!--
+            ╔══════════════════════════════════════════════════╗
+            ║  ROTATE ICON — replace the src below with the   ║
+            ║  path to your rotate icon image.                 ║
+            ║  Example:  src="image/rotate.png"               ║
+            ╚══════════════════════════════════════════════════╝
+            -->
+            <img class="rotate-icon"
+                 src="image/screen.png"
+                 alt="Please rotate your phone">
+        </div>
+        <p>Please rotate your phone to landscape mode 🔄</p>
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         BACKGROUND BIRTHDAY MUSIC  (auto-plays, loops)
+         ════════════════════════════════════════════════════════ -->
+    <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║  MUSIC FILE PATH — replace the src value below with     ║
+    ║  the path to your own birthday music file.              ║
+    ║  Example:  src="music/my_birthday_song.mp3"            ║
+    ╚══════════════════════════════════════════════════════════╝
+    -->
+    <audio id="birthdayAudio" loop>
+        <source src="music/happybirtday_uia.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Mute / Unmute Button -->
+    <button id="muteBtn" title="Mute / Unmute music">🔊</button>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         FRIEND'S PHOTO GALLERY
+         (floating photos shown during the animation)
+         ════════════════════════════════════════════════════════ -->
+    <!--
+    ╔══════════════════════════════════════════════════════════╗
+    ║  FRIEND'S PHOTOS — The website shows Soshy's photos as  ║
+    ║  floating images during the book animation.             ║
+    ║                                                         ║
+    ║  Add/replace the src values below with your friend's    ║
+    ║  actual photo paths.                                    ║
+    ║                                                         ║
+    ║  Example paths:                                         ║
+    ║    src="image/soshy1.jpg"                               ║
+    ║    src="image/soshy2.jpg"   etc.                        ║
+    ╚══════════════════════════════════════════════════════════╝
+    -->
+    <div id="friendPhotos" style="display:none;">
+        <!-- PHOTO 1 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy1.jpg" alt="Soshy photo 1"
+             style="display:none;">
+
+        <!-- PHOTO 2 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy2.jpg" alt="Soshy photo 2"
+             style="display:none;">
+
+        <!-- PHOTO 3 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy3.jpg" alt="Soshy photo 3"
+             style="display:none;">
+
+        <!-- PHOTO 4 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy4.jpg" alt="Soshy photo 4"
+             style="display:none;">
+
+        <!-- PHOTO 5 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy5.jpg" alt="Soshy photo 5"
+             style="display:none;">
+
+        <!-- PHOTO 6 — replace src with your friend's image -->
+        <img class="photo friend-photo" src="image/soshy6.jpg" alt="Soshy photo 6"
+             style="display:none;">
+
+        <!-- Add more photos by copying the line above ↑ -->
+    </div>
+
+
+    <!-- ════════════════════════════════════════════════════════
+         MAIN CONTENT
+         ════════════════════════════════════════════════════════ -->
+    <button id="langSwitchBtn"
+        style="display:none;top:20px;right:150px;z-index:10000004;padding:8px 16px;border-radius:8px;background:#fff;color:#222;border:1px solid #dadce0;cursor:pointer;">
+        EN/VI
+    </button>
+
+    <!-- Google Login Button -->
+    <div id="googleAuthContainer" style="
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 10003;
+        font-family: Arial, sans-serif;
+    ">
+        <button id="googleLoginBtn" style="
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            background: none;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #3c4043;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        ">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+                <path fill="#4285f4"
+                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                <path fill="#34a853"
+                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                <path fill="#fbbc05"
+                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                <path fill="#ea4335"
+                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+            </svg>
+        </button>
+
+        <div id="userInfo" style="
+            display: none;
+            align-items: center;
+            padding: 8px 12px;
+            background: none;
+            border: 1px solid #dadce0;
+            border-radius: 24px;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        ">
+            <img id="userAvatar" style="width:24px;height:24px;border-radius:50%;margin-right:8px;">
+            <div style="margin-right:12px;">
+                <div id="userName" style="font-weight:500;color:#ffffff;"></div>
+                <div id="userEmail" style="font-size:12px;color:#ffffff;"></div>
+            </div>
+            <button id="logoutBtn"
+                style="padding:4px 8px;background:none;border:1px solid #dadce0;border-radius:4px;font-size:12px;cursor:pointer;color:#fbfbfc;"
+                data-i18n="logout">Log out</button>
+        </div>
+    </div>
+
+    <canvas id="matrix-rain" style="display:none;"></canvas>
+    <canvas style="position:absolute;width:100%;height:100%;z-index:9999;display:none;" class="canvas"></canvas>
+
+    <div class="overlay">
+        <div class="stars-container" id="starsContainer"></div>
+
+        <img id="gift-image" src="image/happy3.gif"
+            style="display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;max-width:80%;max-height:80%;" />
+
+        <div class="content-display" id="contentDisplay">
+            <p id="contentText"></p>
+        </div>
+
+        <div class="firework-container" id="fireworkContainer"></div>
+
+        <div class="book-container">
+            <div class="book" id="book">
+                <!--
+                ╔══════════════════════════════════════════════════════════╗
+                ║  BOOK PAGE IMAGES — Each page of the book can show a    ║
+                ║  photo of Soshy.  The JS dynamically injects pages, so  ║
+                ║  set the image paths in the Settings panel (⚙ button)  ║
+                ║  OR in jscp/settings.js / jscp/main.js where you see   ║
+                ║  references like:  pages[n].image = "image/..."         ║
+                ╚══════════════════════════════════════════════════════════╝
+                -->
+            </div>
+        </div>
+
+        <button class="music-control" id="musicControl" title="Play/Pause Music">▶</button>
+
+        <button class="settings-button" id="settingsButton" title="Settings" style="display:none;">⚙</button>
+
+        <!-- Settings hint -->
+        <div id="settingsHint" class="settings-hint">
+            <div class="hint-text" data-i18n="settingsHint" style="display:none;">
+                Click here to customise settings
+            </div>
+        </div>
+
+        <!-- ════════════ SETTINGS MODAL ════════════ -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 data-i18n="settings">⚙️ Website Settings</h2>
+                    <span class="close">×</span>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Sound Settings -->
+                    <div class="settings-section">
+                        <h3 data-i18n="music">🎵 Sound Settings</h3>
+                        <div class="form-group">
+                            <label for="backgroundMusic" data-i18n="backgroundMusic">Background Music:</label>
+                            <div class="music-select-row">
+                                <select id="backgroundMusic">
+                                    <option value="" disabled selected>Loading music list...</option>
+                                </select>
+                                <button type="button" id="musicPreviewButton" class="music-preview-btn">▶ Preview</button>
+                            </div>
+                            <span id="musicPreviewStatus" class="music-preview-status">
+                                Select a song then click "Preview"
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Timer Settings -->
+                    <div class="settings-section">
+                        <h3 data-i18n="countdown">⏰ Timer Settings</h3>
+                        <div class="form-group">
+                            <label for="countdownTime" data-i18n="countdownTime">Countdown Time:</label>
+                            <select id="countdownTime">
+                                <option value="3"  data-i18n="sec3">3 seconds</option>
+                                <option value="5"  data-i18n="sec5">5 seconds</option>
+                                <option value="10" data-i18n="sec10">10 seconds</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Rain Effect Settings -->
+                    <div class="settings-section">
+                        <h3 data-i18n="matrix">🌧️ Text Rain Effect Settings</h3>
+                        <div class="form-group">
+                            <label for="matrixText" data-i18n="matrixText">Rain Text:</label>
+                            <input type="text" id="matrixText" value="HAPPYBIRTHDAY"
+                                placeholder="Enter text for rain effect" data-i18n-placeholder="matrixText">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="colorTheme">Choose Colour:</label>
+                            <div class="color-theme-buttons">
+                                <button type="button" class="color-theme-btn active" data-theme="pink">
+                                    <div class="color-preview pink-preview"></div>
+                                    <span data-i18n="pinkTheme">Sweet Pink</span>
+                                </button>
+                                <button type="button" class="color-theme-btn" data-theme="blue">
+                                    <div class="color-preview blue-preview"></div>
+                                    <span data-i18n="blueTheme">Cool Blue</span>
+                                </button>
+                                <button type="button" class="color-theme-btn" data-theme="purple">
+                                    <div class="color-preview purple-preview"></div>
+                                    <span data-i18n="purpleTheme">Dreamy Purple</span>
+                                </button>
+                                <button type="button" class="color-theme-btn" data-theme="custom">
+                                    <div class="color-preview custom-preview"></div>
+                                    <span data-i18n="customTheme">Custom Colour</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-row" id="customColorSection" style="display:none;">
+                            <div class="form-group">
+                                <label for="matrixColor1" data-i18n="matrixColor1">Rain Colour 1:</label>
+                                <input type="color" id="matrixColor1" value="#ff69b4">
+                            </div>
+                            <div class="form-group">
+                                <label for="matrixColor2" data-i18n="matrixColor2">Rain Colour 2:</label>
+                                <input type="color" id="matrixColor2" value="#ff1493">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Text Settings -->
+                    <div class="settings-section">
+                        <h3 data-i18n="sequence">✨ Main Text Settings</h3>
+                        <div class="form-group">
+                            <label for="sequenceText" data-i18n="sequenceText">Main Text Content:</label>
+                            <span data-i18n="noteSequence"
+                                style="color:rgb(132,132,132);font-weight:normal;font-size:12px;display:block;margin-bottom:5px;">
+                                Note: separate words with | — avoid making a single line too long
+                            </span>
+                            <input type="text" id="sequenceText"
+                                value="HAPPY|BIRTHDAY|MY|CUTEE|LITTLE|SOSHY|❤"
+                                placeholder="Example: HAPPY|BIRTHDAY|SOSHY|..." data-i18n-placeholder="sequenceText">
+                        </div>
+                        <div class="form-group" id="sequenceColorSection" style="display:none;">
+                            <label for="sequenceColor" data-i18n="sequenceColor">Main Text Colour:</label>
+                            <input type="color" id="sequenceColor" value="#ff69b4">
+                        </div>
+                    </div>
+
+                    <!-- GIF / Animation Settings -->
+                    <div class="settings-section">
+                        <h3 data-i18n="gift">🎁 Animation Settings</h3>
+                        <div class="form-group">
+                            <label for="giftImage" data-i18n="giftImage">Animated GIF (optional):</label>
+                            <select id="giftImage">
+                                <option value="" data-i18n="noGif">None</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Book Settings -->
+                    <div class="form-group">
+                        <label for="enableBook" data-i18n="enableBook">Show book:</label>
+                        <select id="enableBook">
+                            <option value="true"  data-i18n="on">On</option>
+                            <option value="false" data-i18n="off">Off</option>
+                        </select>
+                    </div>
+                    <div class="settings-section" id="bookSettingsSection">
+                        <h3 data-i18n="book">📖 Book Page Settings</h3>
+                        <div id="pageConfigs"></div>
+                        <div class="form-group">
+                            <label for="enableHeart" data-i18n="enableHeart">Show heart effect:</label>
+                            <select id="enableHeart">
+                                <option value="true"  data-i18n="on">On</option>
+                                <option value="false" data-i18n="off">Off</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isSave" data-i18n="isSave">Save QR permanently:</label>
+                        <input type="checkbox" id="isSave" style="margin-left:10px;">
+                        <span style="margin-left:5px;font-size:12px;color:#666;" data-i18n="saveForeverPrice">
+                            (+ 20,000₫)
+                        </span>
+                    </div>
+
+                    <div class="settings-p"
+                        style="margin-bottom:12px;background:#fff8e1;color:#b26a00;border-radius:7px;padding:10px 14px;font-size:15px;box-shadow:0 1px 6px rgba(0,0,0,0.04);">
+                        <div class="settings-p" style="margin-bottom:4px;">
+                            ⏳ Expiry: <b id="expireDate">30 days</b>
+                        </div>
+                        <div data-i18n="followNote" class="settings-p">
+                            🥰 <a href="https://www.tiktok.com/@iamtritoan?is_from_webapp=1&sender_device=pc"
+                                target="_blank" style="color:#ff0050;font-weight:bold;text-decoration:underline;">
+                                Follow us</a> to get the latest website updates!
+                        </div>
+                        <div class="settings-p" data-i18n="notVietnamWarning">
+                            ⚠️ If you are not from Vietnam, you may not be able to pay through this website.
+                            Please message via TikTok
+                            <a href="https://www.tiktok.com/@iamtritoan?is_from_webapp=1&sender_device=pc"
+                                target="_blank" style="color:#ff0050;font-weight:bold;text-decoration:underline;">
+                                @iamtritoan</a> for payment support.
+                        </div>
+                    </div>
+
+                    <button id="applySettings" class="apply-settings-btn" data-i18n="apply">
+                        🎉 Apply Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════ PAYMENT MODAL ════════════ -->
+        <div id="paymentModal"
+            style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.5);z-index:99999;">
+            <div style="position:relative;margin:5% auto;width:90%;max-width:800px;background:white;padding:20px;border-radius:10px;">
+                <button onclick="document.getElementById('paymentModal').style.display='none'"
+                    style="position:absolute;top:10px;right:10px;">✖</button>
+                <iframe id="paymentIframe" style="width:100%;height:600px;border:none;"></iframe>
+            </div>
+        </div>
+
+        <!-- Fullscreen button (Android only) -->
+        <button id="fullscreenBtn" style="
+            position:fixed;bottom:20px;right:20px;z-index:990010;
+            padding:10px 18px;border-radius:8px;border:none;
+            background:#222;color:#fff;font-size:16px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.15);cursor:pointer;display:none;">
+            <img style="width:20px;height:20px;vertical-align:middle;" src="image/full.png" alt="">
+        </button>
+
+        <script src="jscp/detect-devtools.js"></script>
+        <script type='text/javascript'>
+            const keyName  = 'key';
+            const keyValue = '9ac7ec230e0e4513578f309d6d3579ad';
+            DisableDevtool({ tkName: keyName, md5: keyValue, interval: '100' });
+        </script>
+        <script src="lang.js"></script>
+        <script src="../cdn.socket.io/4.7.2/socket.io.min.js"></script>
+        <script src="jscp/api.obf.js"></script>
+        <script src="jscp/auth.obf.js"></script>
+        <script src="jscp/voucher.obf.js"></script>
+        <script src="jscp/settings.js"></script>
+        <script src="jscp/main.js"></script>
+        <script src="jscp/ui.js"></script>
+
+        <!-- ════════════════════════════════════════════════════
+             CUSTOM SCRIPTS  –  Orientation lock · Auto-play · Mute
+             ════════════════════════════════════════════════════ -->
+        <script>
+        (function () {
+
+            /* ── 1. ORIENTATION LOCK (portrait mobile → show overlay) ── */
+            var orientationLock = document.getElementById('orientation-lock');
+
+            function checkOrientation() {
+                var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+                if (!isMobile) { orientationLock.style.display = 'none'; return; }
+
+                if (window.innerHeight > window.innerWidth) {
+                    // Portrait mode on mobile → show lock screen
+                    orientationLock.style.display = 'flex';
+                } else {
+                    // Landscape mode → hide lock screen
+                    orientationLock.style.display = 'none';
+                }
+            }
+
+            checkOrientation();
+            window.addEventListener('resize',           checkOrientation);
+            window.addEventListener('orientationchange', checkOrientation);
+
+
+            /* ── 2. AUTO-PLAY BACKGROUND MUSIC ──────────────────────── */
+            var audio = document.getElementById('birthdayAudio');
+
+            // Attempt instant play; browsers may block until user interacts
+            function tryPlay() {
+                if (audio && audio.paused) {
+                    audio.volume = 0.6;
+                    audio.play().catch(function () {
+                        // Browser blocked autoplay → play on first user tap
+                        document.addEventListener('click',     playOnce, { once: true });
+                        document.addEventListener('touchstart', playOnce, { once: true });
+                    });
+                }
+            }
+
+            function playOnce() {
+                if (audio && audio.paused) {
+                    audio.volume = 0.6;
+                    audio.play();
+                }
+            }
+
+            tryPlay();
+
+
+            /* ── 3. MUTE / UNMUTE BUTTON ─────────────────────────────── */
+            var muteBtn = document.getElementById('muteBtn');
+
+            muteBtn.addEventListener('click', function () {
+                if (!audio) return;
+                audio.muted = !audio.muted;
+                muteBtn.textContent = audio.muted ? '🔇' : '🔊';
+                muteBtn.title       = audio.muted ? 'Unmute music' : 'Mute music';
+                // If music was waiting for user interaction, start it now
+                if (!audio.muted && audio.paused) audio.play();
+            });
+
+        })();
+        </script>
+
+    </div><!-- /.overlay -->
+
+</body>
+</html>
